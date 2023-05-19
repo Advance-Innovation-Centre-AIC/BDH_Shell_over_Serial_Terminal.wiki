@@ -1,6 +1,8 @@
-# Sample CLI
+# 📌 Sample CLI
 
-## Add New Application
+
+<details>
+<summary><h2> 🧿 Create New Application </h2></summary>
 
 1. **Create New Application**  
    <img src="https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/057cde5d-6fea-4107-9d75-34c81700925a.png" width="300">
@@ -10,8 +12,10 @@
 
 3. **Select Project**  
    <img src="https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/096830f7-91a3-47ad-b498-3bb349ef4078.png" width="800">
+</details>
 
-## Coding explained:
+<details>
+<summary><h2> 🧿Coding explained </h2></summary>
 1. **Coding**  
 ![image](https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/9d4a1683-c273-447e-9d92-085ef960be0c)
 > usrcmd.c
@@ -29,7 +33,10 @@ The CLI (Command Line Interface) provides a way for users to interact with the s
 * `usrcmd_task()`: This function is where the command line interface starts. It initializes the shell, sets the prompt, and then starts executing commands.
 
 The new commands that we added are usrcmd_history(), usrcmd_reboot(), and usrcmd_kill().
-### Create the commands of `usrcmd_history`
+</details>
+
+
+### ✅ Create the commands of `usrcmd_history`
 > Please follow the steps below to add the history command:
 1. Add the following code snippet to define the usrcmd_history function and related variables at the beginning of your usrcmd.c file:
 ```
@@ -94,12 +101,6 @@ int usrcmd_execute(const char *text)
 } the history of executed commands", usrcmd_history },
 ```
 > > After making these changes, you should have a working "history" command that prints the list of previously typed commands in the order they were executed. The command history stores up to `MAX_HISTORY_COUNT commands`. When the limit is reached, the oldest command is removed from the history to make room for new commands.
-
-
-
-
-
-
 
 
 
