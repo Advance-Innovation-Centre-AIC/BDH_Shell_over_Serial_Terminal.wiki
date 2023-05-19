@@ -28,6 +28,63 @@ The CLI (Command Line Interface) provides a way for users to interact with the s
 
 * `usrcmd_task()`: This function is where the command line interface starts. It initializes the shell, sets the prompt, and then starts executing commands.
 
+The new commands that we added are usrcmd_history(), usrcmd_reboot(), and usrcmd_kill().
+### Create the commands of `usrcmd_history`
+> Please follow the steps below to add the history command:
+1. Add the following code snippet to define the usrcmd_history function and related variables at the beginning of your usrcmd.c file:
+```
+#include "ntshell.h" // Make sure you have this header included
+
+#define MAX_HISTORY_COUNT 10 // Set the maximum number of commands to store in history
+#define MAX_LINE_LENGTH 128 // Define the maximum line length for command history
+
+static char command_history[MAX_HISTORY_COUNT][MAX_LINE_LENGTH];
+static int history_count = 0;
+
+static int usrcmd_history(int argc, char **argv)
+{
+    printf("Command history:\n");
+    for (int i = 0; i < history_count; i++) {
+        printf("%d: %s\n", i + 1, command_history[i]);
+    }
+    return 0;
+}
+```
+2. Modify the usrcmd_execute function to store the commands in the history. Replace the existing usrcmd_execute function with the following code snippet:
+```
+int usrcmd_execute(const char *text)
+{
+    // Store the command in the history
+    if (history_count < MAX_HISTORY_COUNT) {
+        strncpy(command_history[history_count], text, NTSHELL_LINE_LENGTH);
+        command_history[history_count][NTSHELL_LINE_LENGTH - 1] = '\0';
+        history_count++;
+    } else {
+        // Shift the commands up in the history when the maximum count is reached
+        memmove(&command_history[0], &command_history[1], (MAX_HISTORY_COUNT - 1) * NTSHELL_LINE_LENGTH);
+        strncpy(command_history[MAX_HISTORY_COUNT - 1], text, NTSHELL_LINE_LENGTH);
+        command_history[MAX_HISTORY_COUNT - 1][NTSHELL_LINE_LENGTH - 1] = '\0';
+    }
+
+    return ntopt_parse(text, usrcmd_ntopt_callback, 0);
+}
+```
+*  First, we check if the **`history_count`** is less than the **`MAX_HISTORY_COUNT`**. If so, it means that the history buffer still has space to store new commands.
+*  If there's space, we use **`strncpy`** to copy the command text into the **`command_history[history_count]`** array, with a maximum length of **`NTSHELL_LINE_LENGTH`**. Then, we ensure that the last character in the array is set to the null terminator (**`'\0'`**) to indicate the end of the string. Finally, we increment the **`history_count`**.
+*  If the **`history_count`** is equal to or greater than the **`MAX_HISTORY_COUNT`**, it means that the history buffer is full. In this case, we need to make space for the new command by removing the oldest command.
+*  To remove the oldest command, we use the **`memmove`** function to shift all the commands up by one position. This will overwrite the oldest command and free up space for the new command at the end of the array.
+*  We then use **`strncpy`** again to copy the new command text into the last position of the **`command_history`** array, with a maximum length of * `NTSHELL_LINE_LENGTH`**. We also ensure that the last character in the array is set to the null terminator (**`'\0'`**).
+* Finally, the function calls **`ntopt_parse`** to parse and execute the command.
+
+
+
+
+
+
+
+
+
+
 
 
 
