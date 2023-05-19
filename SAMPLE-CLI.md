@@ -16,10 +16,13 @@
 
 <details>
 <summary><h2> 🧿Coding explained </h2></summary>
-1. **Coding**  
-![image](https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/9d4a1683-c273-447e-9d92-085ef960be0c)
-> usrcmd.c
-The CLI (Command Line Interface) provides a way for users to interact with the system through text-based commands. Here is the detail of each function.
+You can check the cmd functions in the `usrcmd.c` file.     
+
+![usrcmd.c](https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/84ed1c1c-967f-4812-8b64-393b272e4c5d)
+
+The CLI (Command Line Interface) provides a way for users to interact with the system through text-based commands. Here is the detail of each function:
+* `cmd_table_t`: This is a struct that includes a command name, a description, and a function that is executed when the command is entered.
+The CLI (Command Line Interface) provides a way for users to interact with the system through text-based commands. Here is the detail of each function:
 * `cmd_table_t`: This is a struct that includes a command name, a description, and a function that is executed when the command is entered.
 
 * `cmdlist[]`: This is a list of the custom commands available in the shell. Each command corresponds to a specific function that is executed when the command is entered.
@@ -102,6 +105,7 @@ int usrcmd_execute(const char *text)
 ```
 > > After making these changes, you should have a working "history" command that prints the list of previously typed commands in the order they were executed. The command history stores up to `MAX_HISTORY_COUNT commands`. When the limit is reached, the oldest command is removed from the history to make room for new commands.
 
+![image](https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/84ed1c1c-967f-4812-8b64-393b272e4c5d)
 
 
 
