@@ -42,7 +42,7 @@ The new commands that we added are usrcmd_history(), usrcmd_reboot(), and usrcmd
 ### ✅ Create the commands of `usrcmd_history`
 > Please follow the steps below to add the history command:
 1. Add the following code snippet to define the usrcmd_history function and related variables at the beginning of your usrcmd.c file:
-```
+```c
 #include "ntshell.h" // Make sure you have this header included
 
 #define MAX_HISTORY_COUNT 10 // Set the maximum number of commands to store in history
@@ -61,7 +61,7 @@ static int usrcmd_history(int argc, char **argv)
 }
 ```
 2. Modify the usrcmd_execute function to store the commands in the history. Replace the existing usrcmd_execute function with the following code snippet:
-```
+```c
 int usrcmd_execute(const char *text)
 {
     // Store the command in the history
@@ -86,7 +86,7 @@ int usrcmd_execute(const char *text)
 *  We then use **`strncpy`** again to copy the new command text into the last position of the **`command_history`** array, with a maximum length of * `NTSHELL_LINE_LENGTH`**. We also ensure that the last character in the array is set to the null terminator (**`'\0'`**).
 * Finally, the function calls **`ntopt_parse`** to parse and execute the command.
 3. Add the history command to the cmdlist array. Add the following line to the cmdlist array in the usrcmd.c file:
-```
+```c
 { "history", " Showint usrcmd_execute(const char *text)
 {
 	// Store the command in the history
@@ -105,10 +105,73 @@ int usrcmd_execute(const char *text)
 ```
 > > After making these changes, you should have a working "history" command that prints the list of previously typed commands in the order they were executed. The command history stores up to `MAX_HISTORY_COUNT commands`. When the limit is reached, the oldest command is removed from the history to make room for new commands.
 
-![image](https://github.com/Advance-Innovation-Centre-AIC/BDH_Shell_over_Serial_Terminal/assets/88732241/84ed1c1c-967f-4812-8b64-393b272e4c5d)
+
+### ✅ Create the commands of `usrcmd_reboot`
+`usrcmd_reboot` reboots the system by using the NVIC_SystemReset function which resets the processor and all peripheral devices to their default state.
+#### Step by step guide on how to create the `usrcmd_reboot`
+##### 1. Function Prototype: 
+You have to declared the function prototype for usrcmd_reboot. The prototype of the function is as follows:
+````c
+static int usrcmd_reboot(int argc, char **argv);
+```` 
+##### 2. Function Definition: 
+Now let's define the usrcmd_reboot function. Here, it will print a message and then call NVIC_SystemReset() to perform a system reboot.
+````c
+static int usrcmd_reboot(int argc, char **argv)
+{
+    printf("Rebooting the system...\n");
+    NVIC_SystemReset(); 
+    return 0;
+}
+````
+
+##### 3. Command Registration: 
+In the `cmdlist[]` structure, register the `reboot` command to map it to the `usrcmd_reboot` function. Add the following line in the `cmdlist[]` structure:
+````c
+{ "reboot", " Reboot the system of board", usrcmd_reboot },
+````
+
+### ✅ Create the commands of `usrcmd_kill`
+`usrcmd_reboot` reboots the system by using the NVIC_SystemReset function which resets the processor and all peripheral devices to their default state.
+#### Step by step guide on how to create the `usrcmd_reboot`
+##### 1. Function Prototype: 
+Declare the function prototype for `usrcmd_kill`:
+````c
+static int usrcmd_kill(int argc, char **argv);
+```` 
+##### 2. Function Definition: 
+Define the `usrcmd_kill` function. This function will typically take the process ID as a parameter from the command line arguments and terminate that process. 
+````c
+static int usrcmd_kill(int argc, char **argv)
+{
+    if (argc != 2) {
+        printf("Usage: kill <pid>\n");
+        return 1;
+    }
+    
+    int pid = atoi(argv[1]);
+    
+    if (kill(pid) != 0) {
+        printf("Failed to kill process %d\n", pid);
+        return 1;
+    }
+    
+    printf("Process %d killed\n", pid);
+    return 0;
+}
+````
+
+##### 3. Command Registration: 
+Add the `kill` command to the `cmdlist[]` structure to map it to the `usrcmd_kill` function. Add the following line in the `cmdlist[]`
+````c
+{ "kill", "Kill a process with a specific PID", usrcmd_kill },
+````
+This registers the kill command such that it will call the usrcmd_kill function when invoked.
 
 
 
 
 
 
+
+<br />
