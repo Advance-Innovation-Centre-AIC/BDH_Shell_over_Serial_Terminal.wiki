@@ -86,7 +86,7 @@ int usrcmd_execute(const char *text)
 *  We then use **`strncpy`** again to copy the new command text into the last position of the **`command_history`** array, with a maximum length of * `NTSHELL_LINE_LENGTH`**. We also ensure that the last character in the array is set to the null terminator (**`'\0'`**).
 * Finally, the function calls **`ntopt_parse`** to parse and execute the command.
 3. Add the history command to the cmdlist array. Add the following line to the cmdlist array in the usrcmd.c file:
-```c
+````c
 { "history", " Showint usrcmd_execute(const char *text)
 {
 	// Store the command in the history
@@ -102,7 +102,7 @@ int usrcmd_execute(const char *text)
 	    }
     return ntopt_parse(text, usrcmd_ntopt_callback, 0);
 } the history of executed commands", usrcmd_history },
-```
+````
 > > After making these changes, you should have a working "history" command that prints the list of previously typed commands in the order they were executed. The command history stores up to `MAX_HISTORY_COUNT commands`. When the limit is reached, the oldest command is removed from the history to make room for new commands.
 
 
